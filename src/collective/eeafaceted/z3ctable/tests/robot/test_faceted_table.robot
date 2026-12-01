@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation  Faceted layout "Faceted table items" on eea_folder (test fixture).
-...            Version-independent: Plone selectors are in ui_plone*.robot.
+...            Plone selectors are in ui_plone6.robot.
 Resource  z3ctable.robot
 Test Setup  Open a manager browser
 Test Teardown  Close all browsers

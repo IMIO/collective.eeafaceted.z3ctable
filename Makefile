@@ -65,7 +65,7 @@ robot: oneof-plone bin/buildout  ## run robot tests in headless firefox
 
 .PHONY: robot-server
 robot-server:  ## Starts robot server (layer=<layer name in testing.py>, default ACCEPTANCE)
-	# run a robot file against it with: ZSERVER_HOST=localhost ZSERVER_PORT=55011 LISTENER_PORT=55012 bin/robot -v PLONE_MAJOR:$(firstword $(subst ., ,$(plone))) src/collective/eeafaceted/z3ctable/tests/robot/test_faceted_table.robot
+	# run a robot file against it with: ZSERVER_HOST=localhost ZSERVER_PORT=55011 LISTENER_PORT=55012 bin/robot src/collective/eeafaceted/z3ctable/tests/robot/test_faceted_table.robot
 	# --no-reload: the reload watchdog restarts the server when a template is read
 	env ZSERVER_HOST=localhost ZSERVER_PORT=55011 LISTENER_PORT=55012 bin/robot-server --no-reload -v collective.eeafaceted.z3ctable.testing.$(or $(layer),ACCEPTANCE)
 
