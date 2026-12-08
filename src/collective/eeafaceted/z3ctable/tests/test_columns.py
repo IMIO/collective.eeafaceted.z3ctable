@@ -600,6 +600,11 @@ class TestColumns(IntegrationTestCase):
         self.assertEqual(
             column.getCSSClasses(brain), {"td": "another_getId_eea_folder"}
         )
+        # the value may be something else than a string (bool, None, ...)
+        column.attrName = "is_folderish"
+        self.assertEqual(
+            column.getCSSClasses(brain), {"td": "another_is_folderish_True"}
+        )
         # no header is displayed for a ColorColumn
         self.assertTrue(
             column.renderHeadCell().startswith("<span>&nbsp;&nbsp;&nbsp;</span>")

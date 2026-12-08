@@ -540,7 +540,7 @@ class ColorColumn(I18nColumn):
             "td": "{0}_{1}_{2}".format(
                 self.cssClassPrefix,
                 str(self.attrName),
-                html.escape(self.getValue(item)),
+                html.escape(str(safe_text(self.getValue(item)))),
             )
         }
 

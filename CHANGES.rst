@@ -5,6 +5,8 @@ Changelog
 3.0.0 (unreleased)
 ------------------
 
+- `ColorColumn.getCSSClasses` handles non-string values (bool, None, ...).
+  [laulaz]
 - `BaseColumn.getValue` converts the result of a callable `attrName` to text.
   [laulaz]
 - Escaped the JS translations and fixed the content-type of the JS variables.
