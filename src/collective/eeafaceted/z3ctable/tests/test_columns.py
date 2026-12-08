@@ -791,7 +791,7 @@ class TestColumns(IntegrationTestCase):
             (
                 "<a class='pretty_link' title='Folder 1' href='http://nohost/plone/fold1' target='_self'>"
                 "<span class='pretty_link_icons'>"
-                "<img title='Folder' src='http://nohost/plone/folder' style=\"width: 16px; height: 16px;\" />"
+                "<img title='Folder' src='http://nohost/plone/++plone++bootstrap-icons/folder.svg' style=\"width: 16px; height: 16px;\" />"
                 "</span>"
                 "<span class='pretty_link_content state-private'>Folder 1</span></a>"
             ),

@@ -5,6 +5,8 @@ Changelog
 3.0.0 (unreleased)
 ------------------
 
+- Tests require `imio.prettylink>=1.25` (content icons resolved by `@@iconresolver`).
+  [laulaz]
 - Escaped the `header_help` of the column header.
   [laulaz]
 - `ColorColumn.getCSSClasses` handles non-string values (bool, None, ...).

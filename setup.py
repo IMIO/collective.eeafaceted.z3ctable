@@ -51,7 +51,7 @@ setup(
     extras_require={
         "test": [
             "imio.actionspanel",
-            "imio.prettylink",
+            "imio.prettylink>=1.25",
             "plone.app.dexterity",
             "plone.app.testing",
             "plone.app.relationfield",
