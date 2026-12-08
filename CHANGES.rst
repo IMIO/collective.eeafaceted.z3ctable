@@ -5,6 +5,8 @@ Changelog
 3.0.0 (unreleased)
 ------------------
 
+- `BaseColumn.getValue` converts the result of a callable `attrName` to text.
+  [laulaz]
 - Escaped the JS translations and fixed the content-type of the JS variables.
   [laulaz]
 - Merged the profiles into a single `default` profile, version 2000 (no in-place migration from Plone 4).

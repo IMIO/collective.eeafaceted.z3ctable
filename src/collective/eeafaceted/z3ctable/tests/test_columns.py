@@ -155,6 +155,10 @@ class TestColumns(IntegrationTestCase):
         self.assertEqual(
             column.renderCell(brain), getattr(self.eea_folder, "_plone.uuid")
         )
+        # a callable is called, and its result is converted to text
+        self.eea_folder.bytes_method = lambda: "vélue".encode("utf-8")
+        column.attrName = "bytes_method"
+        self.assertEqual(column.renderCell(brain), "vélue")
 
     def test_AwakeObjectMethodColumn(self):
         """This will wake the given catalog brain and call the attrName on it.

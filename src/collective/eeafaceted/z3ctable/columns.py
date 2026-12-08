@@ -68,10 +68,10 @@ class BaseColumn(column.GetAttrColumn):
     def getValue(self, item):
         """ """
         if self.the_object:
-            attr = safe_text(base_getattr(self._getObject(item), self.attrName))
-            if callable(attr):
-                return attr()
-            return attr
+            value = base_getattr(self._getObject(item), self.attrName)
+            if callable(value):
+                value = value()
+            return safe_text(value)
         else:
             return super(BaseColumn, self).getValue(item)
 
