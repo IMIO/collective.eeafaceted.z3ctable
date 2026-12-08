@@ -11,11 +11,10 @@ from imio.helpers import EMPTY_DATETIME
 from imio.helpers import EMPTY_STRING
 from imio.helpers.content import base_getattr
 from imio.helpers.content import get_user_fullname
-from importlib.metadata import PackageNotFoundError
 from plone import api
 from plone.base.utils import base_hasattr
 from plone.base.utils import safe_text
-from six.moves.urllib.parse import urlencode
+from urllib.parse import urlencode
 from z3c.form.interfaces import IDataConverter
 from z3c.form.interfaces import IDataManager
 from z3c.relationfield.schema import RelationChoice
@@ -36,14 +35,14 @@ try:
     from imio.prettylink.interfaces import IPrettyLink
 
     HAS_PRETTYLINK = True
-except (PackageNotFoundError, ImportError):
+except ImportError:
     HAS_PRETTYLINK = False
 
 try:
     from collective.z3cform.datagridfield.datagridfield import DataGridFieldWidget
 
     HAS_Z3CFORM_DATAGRIDFIELD = True
-except (PackageNotFoundError, ImportError):
+except ImportError:
     HAS_Z3CFORM_DATAGRIDFIELD = False
 
 
@@ -133,7 +132,7 @@ class BaseColumnHeader(SortingColumnHeader):
                 domain="collective.eeafaceted.z3ctable",
                 context=self.request,
             )
-            header = '<acronym title="{0}">{1}</acronym>'.format(header_help, header)
+            header = '<abbr title="{0}">{1}</abbr>'.format(header_help, header)
         # a column can specifically declare that it is not sortable
         # by setting sort_index to -1
         if not self.column.sort_index == -1:

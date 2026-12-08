@@ -5,6 +5,8 @@ Changelog
 3.0.0 (unreleased)
 ------------------
 
+- Removed dead code (`browser/overrides.py`) and Plone 4 / Python 2 leftovers (`six`, `<acronym>`, `ATFolder`).
+  [laulaz]
 - Drop support for python 2.7 and Plone 4.3.
   [wboudabous, aduchene]
 - Plone 6.2 compatibility.

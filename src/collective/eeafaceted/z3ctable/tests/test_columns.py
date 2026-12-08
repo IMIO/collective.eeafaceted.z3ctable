@@ -133,9 +133,9 @@ class TestColumns(IntegrationTestCase):
         column.header_help = "My help message"
         self.assertEqual(
             column.renderHeadCell(),
-            '<acronym title="My help message">'
+            '<abbr title="My help message">'
             '<img src="http://nohost/plone/image.png" title="Title" />'
-            "</acronym>",
+            "</abbr>",
         )
 
     def test_TheObjectBaseColumn(self):
