@@ -33,6 +33,12 @@ class TestInstall(IntegrationTestCase):
         self.assertTrue(
             self.installer.is_product_installed("collective.eeafaceted.z3ctable")
         )
+        self.assertEqual(
+            self.portal.portal_setup.getLastVersionForProfile(
+                "collective.eeafaceted.z3ctable:default"
+            ),
+            ("2000",),
+        )
 
     def test_uninstall(self):
         """Test if collective.collective.eeafaceted.z3ctable is cleanly uninstalled."""

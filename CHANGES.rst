@@ -5,6 +5,8 @@ Changelog
 3.0.0 (unreleased)
 ------------------
 
+- Merged the profiles into a single `default` profile, version 2000 (no in-place migration from Plone 4).
+  [laulaz]
 - Removed dead code (`browser/overrides.py`) and Plone 4 / Python 2 leftovers (`six`, `<acronym>`, `ATFolder`).
   [laulaz]
 - Drop support for python 2.7 and Plone 4.3.
