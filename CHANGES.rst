@@ -2,13 +2,43 @@ Changelog
 =========
 
 
-3.0 (unreleased)
------------------
+3.0.0 (unreleased)
+------------------
 
+- Tests require `imio.prettylink>=1.25` (content icons resolved by `@@iconresolver`).
+  [laulaz]
+- Escaped the `header_help` of the column header.
+  [laulaz]
+- `ColorColumn.getCSSClasses` handles non-string values (bool, None, ...).
+  [laulaz]
+- `BaseColumn.getValue` converts the result of a callable `attrName` to text.
+  [laulaz]
+- Escaped the JS translations and fixed the content-type of the JS variables.
+  [laulaz]
+- Merged the profiles into a single `default` profile, version 2000 (no in-place migration from Plone 4).
+  [laulaz]
+- Removed dead code (`browser/overrides.py`) and Plone 4 / Python 2 leftovers (`six`, `<acronym>`, `ATFolder`).
+  [laulaz]
 - Drop support for python 2.7 and Plone 4.3.
   [wboudabous, aduchene]
-- Plone 6.0 & Plone 6.1 compatibilities.
+- Plone 6.2 compatibility.
   [pbauer, wboudabous, aduchene]
+- Plone 6.2 compatibility, Plone 6.0 dropped.
+  [chris-adam]
+- Fixed `VocabularyColumn`, `AbbrColumn` and the cell cache with non-string values.
+  [chris-adam]
+- Fixed `PrettyLinkWithAdditionalInfosColumn` with fieldsets.
+  [chris-adam]
+- Restored the `listing` CSS class of the table and the layout translations.
+  [chris-adam]
+- Wide tables scroll horizontally (`table-responsive`).
+  [chris-adam]
+- Uninstall removes the JS bundles.
+  [chris-adam]
+- Dropped support for Plone versions below 6.2.
+  [chris-adam]
+- Dropped support for Python 3.10.
+  [chris-adam]
 
 2.28 (2024-09-18)
 -----------------
