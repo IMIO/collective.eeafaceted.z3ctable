@@ -132,7 +132,9 @@ class BaseColumnHeader(SortingColumnHeader):
                 domain="collective.eeafaceted.z3ctable",
                 context=self.request,
             )
-            header = '<abbr title="{0}">{1}</abbr>'.format(header_help, header)
+            header = '<abbr title="{0}">{1}</abbr>'.format(
+                html.escape(header_help), header
+            )
         # a column can specifically declare that it is not sortable
         # by setting sort_index to -1
         if not self.column.sort_index == -1:
@@ -153,8 +155,8 @@ class BaseColumnHeader(SortingColumnHeader):
                         context=self.request,
                         default=contray_sort_order_msgid,
                     )
-                    html = '<span>{0}</span><a class="sort_arrow_enabled" href="{1}#{2}" title="{3}">{4}</a>'
-                    return html.format(
+                    html_pattern = '<span>{0}</span><a class="sort_arrow_enabled" href="{1}#{2}" title="{3}">{4}</a>'
+                    return html_pattern.format(
                         header, faceted_url, query_string, sort_msg, order_arrow
                     )
                 else:
@@ -170,11 +172,11 @@ class BaseColumnHeader(SortingColumnHeader):
                         context=self.request,
                         default="Sort descending",
                     )
-                    html = (
+                    html_pattern = (
                         '<span>{0}</span><a class="sort_arrow_disabled" href="{1}#{2}" title="{3}">{4}</a>'
                         '<a class="sort_arrow_disabled" href="{5}#{6}" title="{7}"><span>{8}</span></a>'
                     )
-                    return html.format(
+                    return html_pattern.format(
                         header,
                         faceted_url,
                         query_string,

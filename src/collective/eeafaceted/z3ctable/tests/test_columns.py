@@ -137,6 +137,14 @@ class TestColumns(IntegrationTestCase):
             '<img src="http://nohost/plone/image.png" title="Title" />'
             "</abbr>",
         )
+        # the help message is escaped
+        column.header_help = 'My "help" <message>'
+        self.assertEqual(
+            column.renderHeadCell(),
+            '<abbr title="My &quot;help&quot; &lt;message&gt;">'
+            '<img src="http://nohost/plone/image.png" title="Title" />'
+            "</abbr>",
+        )
 
     def test_TheObjectBaseColumn(self):
         """This will wake the given catalog brain and getattr the attrName on it.

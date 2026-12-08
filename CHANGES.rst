@@ -5,6 +5,8 @@ Changelog
 3.0.0 (unreleased)
 ------------------
 
+- Escaped the `header_help` of the column header.
+  [laulaz]
 - `ColorColumn.getCSSClasses` handles non-string values (bool, None, ...).
   [laulaz]
 - `BaseColumn.getValue` converts the result of a callable `attrName` to text.
