@@ -253,8 +253,14 @@ class TestJSVariables(IntegrationTestCase):
         self.assertEqual(
             view(), 'var no_selected_items = "Please select at least one element.";\n'
         )
-        self.assertTrue(
-            self.portal.REQUEST.response.getHeader("content-type").startswith(
-                "text/javascript"
-            )
+        self.assertEqual(
+            self.portal.REQUEST.response.getHeader("content-type"),
+            "text/javascript;charset=utf-8",
+        )
+        # translations are JS strings, quoted by json.dumps, non ASCII kept as is
+        api.portal.set_registry_record("plone.available_languages", ["en", "fr"])
+        self.portal.REQUEST.other.pop("LANGUAGE_TOOL", None)
+        self.portal.REQUEST.environ["HTTP_ACCEPT_LANGUAGE"] = "fr"
+        self.assertEqual(
+            view(), 'var no_selected_items = "Sélectionnez au moins un élément.";\n'
         )
