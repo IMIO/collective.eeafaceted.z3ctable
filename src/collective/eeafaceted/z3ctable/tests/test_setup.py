@@ -13,8 +13,10 @@ from collective.eeafaceted.z3ctable.tests import views as test_views
 from plone import api
 from plone.app.testing import applyProfile
 from plone.base.interfaces import IBundleRegistry
+from plone.base.interfaces import INonInstallable
 from plone.base.utils import get_installer
 from plone.browserlayer.utils import registered_layers
+from zope.component import getUtility
 from zope.i18n import translate
 
 import unittest
@@ -94,6 +96,14 @@ class TestInstall(IntegrationTestCase):
         self.assertNotIn("faceted-z3ctable", bundles)
         self.assertNotIn("faceted-vars-z3ctable", bundles)
         self.assertIn("faceted.view", bundles)
+
+    def test_hidden_profiles(self):
+        """The uninstall profile is hidden from the add-ons screens."""
+        hidden = getUtility(INonInstallable, name="collective.eeafaceted.z3ctable")
+        self.assertEqual(
+            hidden.getNonInstallableProfiles(),
+            ["collective.eeafaceted.z3ctable:uninstall"],
+        )
 
     def test_translations(self):
         """French translations."""

@@ -42,6 +42,8 @@ Changelog
 - The refresh link of the results shows the `arrow-repeat` icon of `@@iconresolver` instead of `refresh.gif`
   (file kept: the CSS of `plonetheme.imioapps` uses it).
   [chris-adam]
+- The `uninstall` profile is hidden from the add-ons screens (`INonInstallable`).
+  [chris-adam]
 
 2.28 (2024-09-18)
 -----------------

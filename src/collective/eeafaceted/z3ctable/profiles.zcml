@@ -17,4 +17,8 @@
         description="Uninstalls the collective.eeafaceted.z3ctable add-on."
         provides="Products.GenericSetup.interfaces.EXTENSION" />
 
+    <utility
+        factory=".setuphandlers.HiddenProfiles"
+        name="collective.eeafaceted.z3ctable" />
+
 </configure>
