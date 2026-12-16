@@ -1,8 +1,8 @@
 *** Settings ***
-Documentation  collective.eeafaceted.z3ctable keywords, built on the ui_plone6.robot keywords.
+Documentation  collective.eeafaceted.z3ctable keywords, built on the ui_plone.robot keywords.
 ...            The faceted folder is eea_folder of the test fixture (layout faceted-table-items) with the
 ...            default eea criteria: c1 portal type (default Document), c2 hidden sorting.
-Resource  ui_plone6.robot
+Resource  ui_plone.robot
 
 
 *** Variables ***

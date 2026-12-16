@@ -46,6 +46,8 @@ Changelog
   [chris-adam]
 - Removed the no-op `initialize` function and its `five:registerPackage` registration.
   [chris-adam]
+- Renamed the robot UI keyword resource `ui_plone6.robot` to `ui_plone.robot`.
+  [chris-adam]
 
 2.28 (2024-09-18)
 -----------------
