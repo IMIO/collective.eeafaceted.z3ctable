@@ -73,6 +73,9 @@ The no results message is shown
     Page should not contain element  ${TABLE}
 
 Click the select all checkbox
+    [Documentation]  The checkbox is in the last column: a table wider than its area is first scrolled to
+    ...              the right end (on the edge of the scrolled area, the checkbox does not get the click)
+    Execute javascript  document.querySelector('.eea-preview-items').scrollLeft = 10000
     Click element  ${SELECT_ALL}
 
 All rows are selected
