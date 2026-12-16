@@ -39,6 +39,9 @@ Changelog
   [chris-adam]
 - Dropped support for Python 3.10.
   [chris-adam]
+- The refresh link of the results shows the `arrow-repeat` icon of `@@iconresolver` instead of `refresh.gif`
+  (file kept: the CSS of `plonetheme.imioapps` uses it).
+  [chris-adam]
 
 2.28 (2024-09-18)
 -----------------

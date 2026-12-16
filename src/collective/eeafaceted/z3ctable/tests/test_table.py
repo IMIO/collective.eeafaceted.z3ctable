@@ -177,11 +177,9 @@ class TestFacetedTableItems(IntegrationTestCase):
         # refresh link
         refresh = page.xpath('//div[@class="table_faceted_results"]/a')[0]
         self.assertIn("Faceted.URLHandler.hash_changed()", refresh.get("onclick"))
-        self.assertTrue(
-            refresh.find("img")
-            .get("src")
-            .endswith("/++resource++collective.eeafaceted.z3ctable/refresh.gif")
-        )
+        # its icon is a Plone icon, inlined by the icon resolver
+        self.assertIsNone(refresh.find("img"))
+        self.assertIn("bi-arrow-repeat", refresh.find("svg").get("class"))
         self.assertEqual(refresh.text_content().strip(), "Refresh search")
         # 4 viewlet managers around the batch navigation
         for div_id, name, iface in (

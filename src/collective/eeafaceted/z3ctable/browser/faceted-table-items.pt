@@ -31,8 +31,7 @@
                class="table_faceted_no_results" i18n:domain="plone" i18n:translate="description_no_results_found">No results were found.</span>
 
           <a href="#" onclick="event.preventDefault(); Faceted.URLHandler.hash_changed();">
-            <img src="#"
-                 tal:attributes="src string:${context/portal_url}/++resource++collective.eeafaceted.z3ctable/refresh.gif" /><span i18n:translate="refresh_results">Refresh search results.</span>
+            <tal:icon replace="structure python:context.restrictedTraverse('@@iconresolver').tag('arrow-repeat')" /><span i18n:translate="refresh_results">Refresh search results.</span>
           </a>
         </div>
 
