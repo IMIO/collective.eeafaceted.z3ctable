@@ -1,14 +1,9 @@
-# -*- coding: utf-8 -*-
+from plone.base.interfaces import INonInstallable
+from zope.interface import implementer
 
 
-def isNotCurrentProfile(context):
-    return context.readDataFile("collectiveeeafacetedz3ctable_marker.txt") is None
-
-
-def post_install(context):
-    """Post install script"""
-    if isNotCurrentProfile(context):
-        return
-
-def uninstall(context):
-    pass
+@implementer(INonInstallable)
+class HiddenProfiles:
+    def getNonInstallableProfiles(self):
+        """Hide the uninstall profile from the add-ons screens."""
+        return ["collective.eeafaceted.z3ctable:uninstall"]
