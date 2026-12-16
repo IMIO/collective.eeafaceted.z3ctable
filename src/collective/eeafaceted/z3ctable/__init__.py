@@ -5,7 +5,3 @@ from zope.i18nmessageid import MessageFactory
 
 
 _ = MessageFactory("collective.eeafaceted.z3ctable")
-
-
-def initialize(context):
-    """Initializer called when used as a Zope 2 product."""

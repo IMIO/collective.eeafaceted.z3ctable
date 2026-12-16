@@ -44,6 +44,8 @@ Changelog
   [chris-adam]
 - The `uninstall` profile is hidden from the add-ons screens (`INonInstallable`).
   [chris-adam]
+- Removed the no-op `initialize` function and its `five:registerPackage` registration.
+  [chris-adam]
 
 2.28 (2024-09-18)
 -----------------

@@ -58,18 +58,12 @@ class ITestingTypeWithFieldset(ITestingType):
 class NakedPloneLayer(PloneSandboxLayer):
 
     defaultBases = (PLONE_FIXTURE,)
-    products = ("collective.eeafaceted.z3ctable", "eea.facetednavigation")
 
     def setUpZope(self, app, configurationContext):
         """Set up Zope."""
         # Load ZCML
         self.loadZCML(package=collective.eeafaceted.z3ctable, name="testing.zcml")
-        for p in self.products:
-            zope.installProduct(app, p)
-
-    def tearDownZope(self, app):
-        """Tear down Zope."""
-        zope.uninstallProduct(app, "collective.eeafaceted.z3ctable")
+        zope.installProduct(app, "eea.facetednavigation")
 
 
 NAKED_PLONE_FIXTURE = NakedPloneLayer(name="NAKED_PLONE_FIXTURE")
